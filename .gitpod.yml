@@ -1,0 +1,24 @@
+image: gitpod/workspace-full
+
+tasks:
+  - init: |
+      python3 -m venv .venv
+      source .venv/bin/activate
+      pip install -r backend/requirements.txt || true
+      cd frontend
+      npm install || true
+    command: |
+      # start backend and frontend
+      source .venv/bin/activate && (cd backend && python app.py) &
+      (cd frontend && npm run dev)
+
+ports:
+  - port: 5000
+    onOpen: open-preview
+  - port: 5173
+    onOpen: open-preview
+
+vscode:
+  extensions:
+    - ms-python.python
+    - esbenp.prettier-vscode

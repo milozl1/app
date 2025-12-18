@@ -1,0 +1,14 @@
+{
+  "name": "excel-data-analyzer-pro",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": ["frontend", "backend"],
+  "scripts": {
+    "start:frontend": "cd frontend && npm run dev",
+    "start:backend": "cd backend && flask run --app app.py",
+    "start": "concurrently \"npm: start:frontend\" \"npm: start:backend\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.0.0"
+  }
+}
